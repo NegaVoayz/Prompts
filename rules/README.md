@@ -1,7 +1,8 @@
 # Rule Format
 
 Each rule is a Markdown file with one YAML front matter block followed by the
-rule body. `README.md` is documentation and is not a rule.
+rule body. `README.md` is documentation and is not a rule. The generator ignores
+this file by name, even if it contains front matter.
 
 ```yaml
 ---
@@ -44,7 +45,11 @@ A prompt builder should:
 2. Evaluate conditional rules against the current task.
 3. Include active rules after sorting them by descending `priority`, breaking
    ties by ascending `id`.
-4. Exclude `README.md` and any file without valid front matter.
+4. Exclude `README.md`.
+
+Every other top-level Markdown file is a rule and must contain valid front
+matter. Invalid or missing metadata must fail the build rather than silently
+excluding the file.
 
 The Markdown body is the rule itself. It must be understandable without relying
 on a specific harness, so activation logic belongs in front matter and behavior
