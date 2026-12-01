@@ -38,11 +38,11 @@ docs/
 - `exit.md` declares outgoing conceptual data and links to the receiving module's `entry.md`; it does not repeat the consumer's processing details.
 - Topic files describe module-internal designs that do not fit the module overview.
 
-The module path mirrors its source location. For example, the `internal/rules` module uses `docs/internal/rules/`. Omit `entry.md` or `exit.md` when the module has no corresponding connection, and state that absence in the module `README.md`.
+The module path mirrors its source location. Omit `entry.md` or `exit.md` when the module has no corresponding connection, and state that absence in the module `README.md`.
 
 Keep module documentation synchronized with the code. Each contract has one authoritative location: connection behavior belongs at the receiving entry, while the producing exit declares only the wiring and payload.
 
-All module documentation stays at the architecture level. Name data by its conceptual role, for example "robot pose data" rather than "six joint angles r1, r2, r3, r4, r5, r6". Describe boundaries, responsibilities, dependencies, and data flow. Leave concrete fields, types, function signatures, validation rules, and code paths to the code.
+All module documentation stays at the architecture level. Name data by conceptual role rather than implementation fields. Describe boundaries, responsibilities, dependencies, and data flow. Leave concrete fields, types, function signatures, validation rules, and code paths to the code.
 
 ## Prioritize clarity
 
@@ -54,9 +54,9 @@ Include the information a reader needs to understand, use, or change the subject
 
 Identify the intended audience and what they need before drafting. Do not restate common knowledge, announce information the reader does not need, or deny an interpretation that a competent reader is unlikely to hold.
 
-Statements such as "dispatch does not use a long `if` chain" or "`eval` does not read a dataset" usually add no information. Delete them unless the contrast prevents a plausible misunderstanding, distinguishes real behaviors, or carries safety or operational consequences.
+Avoid statements whose only effect is to deny an interpretation a competent reader would not hold. Keep contrasts that prevent a plausible misunderstanding, distinguish real behaviors, or carry safety or operational consequences.
 
-Do not generalize a constraint from your own machine or environment. State the measurement, the condition under which it applies, and the action available to the reader. Instead of saying that more than 1024 environments will exhaust an RTX 5070, write that VRAM usage is about 7 MiB per environment and that parallelism should be chosen from available VRAM while leaving headroom against exhaustion.
+Do not generalize a constraint from your own machine or environment. State the metric, unit, scope, measurement conditions, and available action so the reader can choose safe limits.
 
 ## Choose the simplest clear form
 
@@ -64,7 +64,7 @@ Choose the form that best conveys the material with the least reader effort. Pro
 
 Architecture-level documentation requires a diagram when it describes system or module boundaries, component relationships, data or control flow, deployment, lifecycle, or state transitions. Include a new architecture diagram when the document defines a new design.
 
-Diagrams are optional for content without structural relationships, such as a narrowly scoped explanation or a mathematical derivation. Use one when it clarifies the material and the medium can represent the relationships faithfully.
+Diagrams are optional only when no structural relationship needs to be shown. Use one when it clarifies the material and the medium can represent the relationships faithfully.
 
 A diagram complements the text and must not be the only place where essential constraints appear.
 
