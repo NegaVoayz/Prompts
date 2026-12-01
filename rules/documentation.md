@@ -1,7 +1,7 @@
 ---
 id: documentation
 title: Documentation
-description: Defines concise, reader-focused technical documentation and when architectural content requires a diagram.
+description: Defines module documentation layout, naming, duplication boundaries, and when architectural content requires a diagram.
 activation:
   mode: conditional
   when:
@@ -18,11 +18,29 @@ tags:
 
 This rule covers project documentation and other technical prose. Code comments and commit messages follow their own conventions.
 
-## File-level documentation
+## Module documentation layout
 
-File-level documentation is the source of truth for each file's responsibility, public contract, invariants, dependencies, failure modes, and non-obvious behavior. Its physical location follows the project's convention, and each fact must have one authoritative location.
+Organize documentation by module, not by source file. The documentation tree has one global entry and one folder per module:
 
-Keep file-level documentation synchronized with the code and with any broader project documentation that references the same contract.
+```text
+docs/
+  README.md
+  <module-path>/
+    README.md
+    entry.md
+    exit.md
+    <topic>.md
+```
+
+- `docs/README.md` describes global module boundaries and the inter-module organization architecture.
+- `docs/<module-path>/README.md` states the module's one-sentence responsibility, source-file ownership, and links to its other documents.
+- `entry.md` defines incoming data, callers, contracts, validation, and how the module distributes logic and data internally.
+- `exit.md` declares outgoing data and links to the receiving module's `entry.md`; it does not repeat the consumer's processing details.
+- Topic files describe module-internal designs that do not fit the module overview.
+
+The module path mirrors its source location. For example, the `internal/rules` module uses `docs/internal/rules/`. Omit `entry.md` or `exit.md` when the module has no corresponding connection, and state that absence in the module `README.md`.
+
+Keep module documentation synchronized with the code. Each contract has one authoritative location: connection behavior belongs at the receiving entry, while the producing exit declares only the wiring and payload.
 
 ## Prioritize clarity
 
@@ -48,7 +66,7 @@ Diagrams are optional for content without structural relationships, such as a na
 
 A diagram complements the text and must not be the only place where essential constraints appear.
 
-Describe each file's responsibility in one sentence, and keep any documented module responsibility to one sentence.
+Describe each module's responsibility in one sentence.
 
 ## Write for the page, not a code editor
 

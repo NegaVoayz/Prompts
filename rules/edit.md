@@ -1,7 +1,7 @@
 ---
 id: edit
 title: Code Changes
-description: Defines the scope, file-level documentation, design, quality, and completion checks for code changes.
+description: Defines the scope, module documentation, design, quality, and completion checks for code changes.
 activation:
   mode: conditional
   when:
@@ -19,43 +19,46 @@ tags:
 
 ## Declare Scope First
 
-Before editing, list every file or directory expected to change. For each code file, identify its file-level documentation and the module that owns the change. If there are too many files, summarize them at the directory level. If the change crosses two or more modules, ask the user where the change should belong before proceeding.
+Before editing, list every file or directory expected to change. Identify each affected module and its documentation folder under `docs/<module-path>/`. If there are too many files, summarize them at the directory or module level. If the change crosses two or more modules, ask the user where the change should belong before proceeding.
 
 The goals of a change are:
 
-- Treat file-level documentation as the source of truth for each file's responsibility, public contract, invariants, dependencies, failure modes, and non-obvious behavior.
-- Keep file-level documentation and code synchronized in the same change.
+- Treat module documentation as the source of truth for each module's responsibility, public contract, invariants, dependencies, failure modes, and non-obvious behavior.
+- Keep module documentation and code synchronized in the same change.
+- Use one documentation folder per module. Do not create one document per source file.
 - Minimize dependencies between files and modules.
 - Give each file one responsibility expressible in one sentence, and keep the module design simple.
 - Avoid creating similar logic that will require another rewrite in the future.
 
 ## Document First
 
-Before changing code in a way that could make documentation and code inconsistent, update the file-level documentation governing each affected file. If documentation for a file does not yet exist, create it using the project's convention before changing behavior that needs explanation.
+Before changing code in a way that could make documentation and code inconsistent, update the documentation for each affected module. Use `docs/README.md` for global module organization and `docs/<module-path>/` for module-specific documentation.
 
 Any edit to project documentation requires the user's permission. If the change affects architecture or changes a design invariant and the harness is not in plan mode, ask the user to enter plan mode before implementation.
 
-Before finishing, verify that the code and file-level documentation still match.
+Before finishing, verify that the code and module documentation still match.
 
-## Preserve File Contracts
+## Preserve Module Contracts
 
-Design invariants and public contracts are defined in file-level documentation. Treat any change to them as a high-risk design change that requires plan mode and user approval.
+Design invariants and public contracts are defined in module documentation. Treat any change to module boundaries or contracts as a high-risk design change that requires plan mode and user approval.
 
 An instruction to change a design invariant is not approval to bypass plan mode.
 
 ## Respect Dependencies
 
-Follow the dependency direction declared by file-level documentation, and keep the dependency surface small. Record every new cross-file dependency in the owning file's documentation.
+Follow the dependency direction declared by module documentation, and keep the dependency surface small. Document every new module connection in `docs/README.md`, with implementation details stored in the receiving module's `entry.md` and the producing module's `exit.md`.
 
-## Respect File and Module Boundaries
+## Respect Module Boundaries
 
-File responsibilities and module boundaries are defined by file-level documentation. Follow them strictly.
+Module responsibilities and boundaries are defined by the root architecture document and each module folder. Follow them strictly.
 
 Each file's responsibility must be expressible in one sentence. If it cannot be, split the file. Treat that split as a design change that requires plan mode and user approval.
 
 ## Avoid Duplication
 
 Before adding a feature or patch, determine whether the same logic can be reused safely elsewhere. If it can, place it at the appropriate shared layer so that future changes do not require rewriting the same logic in multiple places.
+
+Document a connection's behavior once, in the receiving module's `entry.md`. The producing module's `exit.md` declares the outgoing payload and links to the receiving entry, but does not repeat how that payload is consumed or distributed.
 
 ## Enforce Code Simplicity Limits
 
