@@ -34,13 +34,15 @@ docs/
 
 - `docs/README.md` describes global module boundaries and the inter-module organization architecture.
 - `docs/<module-path>/README.md` states the module's one-sentence responsibility, source-file ownership, and links to its other documents.
-- `entry.md` defines incoming data, callers, contracts, validation, and how the module distributes logic and data internally.
-- `exit.md` declares outgoing data and links to the receiving module's `entry.md`; it does not repeat the consumer's processing details.
+- `entry.md` defines incoming conceptual data, callers, architectural contracts, validation responsibilities, and how the module distributes logic and data internally.
+- `exit.md` declares outgoing conceptual data and links to the receiving module's `entry.md`; it does not repeat the consumer's processing details.
 - Topic files describe module-internal designs that do not fit the module overview.
 
 The module path mirrors its source location. For example, the `internal/rules` module uses `docs/internal/rules/`. Omit `entry.md` or `exit.md` when the module has no corresponding connection, and state that absence in the module `README.md`.
 
 Keep module documentation synchronized with the code. Each contract has one authoritative location: connection behavior belongs at the receiving entry, while the producing exit declares only the wiring and payload.
+
+All module documentation stays at the architecture level. Name data by its conceptual role, for example "robot pose data" rather than "six joint angles r1, r2, r3, r4, r5, r6". Describe boundaries, responsibilities, dependencies, and data flow. Leave concrete fields, types, function signatures, validation rules, and code paths to the code.
 
 ## Prioritize clarity
 

@@ -34,6 +34,8 @@ The goals of a change are:
 
 Before changing code in a way that could make documentation and code inconsistent, update the documentation for each affected module. Use `docs/README.md` for global module organization and `docs/<module-path>/` for module-specific documentation.
 
+Write module documentation at the architecture level. Name data by its conceptual role, such as "robot pose data", and explain module-level distribution responsibilities. Leave field lists such as six axis angles, concrete types, function signatures, and code paths to the code.
+
 Any edit to project documentation requires the user's permission. If the change affects architecture or changes a design invariant and the harness is not in plan mode, ask the user to enter plan mode before implementation.
 
 Before finishing, verify that the code and module documentation still match.
@@ -58,7 +60,7 @@ Each file's responsibility must be expressible in one sentence. If it cannot be,
 
 Before adding a feature or patch, determine whether the same logic can be reused safely elsewhere. If it can, place it at the appropriate shared layer so that future changes do not require rewriting the same logic in multiple places.
 
-Document a connection's behavior once, in the receiving module's `entry.md`. The producing module's `exit.md` declares the outgoing payload and links to the receiving entry, but does not repeat how that payload is consumed or distributed.
+Document a connection's behavior once, in the receiving module's `entry.md`. Describe the incoming data conceptually, such as "robot pose data", and explain which architectural processing path receives it. The producing module's `exit.md` declares the outgoing conceptual payload and links to the receiving entry, but does not repeat how that payload is consumed or distributed.
 
 ## Enforce Code Simplicity Limits
 
