@@ -27,20 +27,18 @@ docs/
   README.md
   <module-path>/
     README.md
-    entry.md
-    exit.md
     <topic>.md
 ```
 
 - `docs/README.md` describes global module boundaries and the inter-module organization architecture.
-- `docs/<module-path>/README.md` states the module's one-sentence responsibility, source-file ownership, and links to its other documents.
-- `entry.md` defines incoming conceptual data, callers, architectural contracts, validation responsibilities, and how the module distributes logic and data internally.
-- `exit.md` declares outgoing conceptual data and links to the receiving module's `entry.md`; it does not repeat the consumer's processing details.
-- Topic files describe module-internal designs that do not fit the module overview.
+- `docs/<module-path>/README.md` states the module's one-sentence responsibility, source-file ownership, architectural contracts, incoming and outgoing connections, and links to its other documents.
+- Topic files describe module-internal designs that would make the module `README.md` harder to understand.
 
-The module path mirrors its source location. Omit `entry.md` or `exit.md` when the module has no corresponding connection, and state that absence in the module `README.md`.
+Describe incoming and outgoing connections directly in the module `README.md`, omitting either section when the module has no corresponding connection. Keep both descriptions brief. Do not create a separate file merely to hold a few lines about a module boundary.
 
-Keep module documentation synchronized with the code. Each contract has one authoritative location: connection behavior belongs at the receiving entry, while the producing exit declares only the wiring and payload.
+Keep module documentation synchronized with the code. Each contract has one authoritative location: connection behavior belongs in the receiving module's `README.md`, while the producing module's `README.md` declares only the outgoing payload and links to the receiving connection.
+
+If a connection cannot be explained concisely in the module `README.md`, first reconsider whether the module's responsibility or boundary is too broad or unclear. Split or simplify the module before introducing a dedicated document.
 
 All module documentation stays at the architecture level. Name data by conceptual role rather than implementation fields. Describe boundaries, responsibilities, dependencies, and data flow. Leave concrete fields, types, function signatures, validation rules, and code paths to the code.
 

@@ -48,7 +48,7 @@ An instruction to change a design invariant is not approval to bypass plan mode.
 
 ## Respect Dependencies
 
-Follow the dependency direction declared by module documentation, and keep the dependency surface small. Document every new module connection in `docs/README.md`, with implementation details stored in the receiving module's `entry.md` and the producing module's `exit.md`.
+Follow the dependency direction declared by module documentation, and keep the dependency surface small. Document every new module connection in `docs/README.md`, with boundary details stored in the receiving module's `README.md` and the outgoing payload declared by the producing module's `README.md`.
 
 ## Respect Module Boundaries
 
@@ -60,7 +60,7 @@ Each file's responsibility must be expressible in one sentence. If it cannot be,
 
 Before adding a feature or patch, determine whether the same logic can be reused safely elsewhere. If it can, place it at the appropriate shared layer so that future changes do not require rewriting the same logic in multiple places.
 
-Document a connection's behavior once, in the receiving module's `entry.md`. Describe incoming data by conceptual role and explain which architectural processing path receives it. The producing module's `exit.md` declares the outgoing conceptual payload and links to the receiving entry, but does not repeat how that payload is consumed or distributed.
+Document a connection's behavior once, in the receiving module's `README.md`. Describe incoming data by conceptual role and explain which architectural processing path receives it. The producing module's `README.md` declares the outgoing conceptual payload and links to the receiving connection, but does not repeat how that payload is consumed or distributed.
 
 ## Enforce Code Simplicity Limits
 

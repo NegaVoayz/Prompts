@@ -24,9 +24,9 @@ When this rule is active, give the user a brief explanation of what you plan to 
 2. **Consistency:** List all relevant constraints, whether user-defined or inferred by the agent.
 3. **Vague instructions:** Identify every point where the user's design is unclear.
 4. **Proposed changes:** Identify every place where the user's design will not work and explain why a change is needed.
-5. **Module documentation:** Identify each affected module and its documentation folder under `docs/<module-path>/`. When module boundaries or connections change, state how `docs/README.md` will change. Identify the affected `README.md`, `entry.md`, `exit.md`, or topic files inside each module folder. Describe these changes at the architecture level, without field lists, type signatures, or code paths.
+5. **Module documentation:** Identify each affected module and its documentation folder under `docs/<module-path>/`. When module boundaries or connections change, state how `docs/README.md` will change. Identify the affected module `README.md` or topic files. Describe these changes at the architecture level, without field lists, type signatures, or code paths.
 6. **Verification:** State the tests and observations that will prove the result works.
 
-Use Mermaid or another diagram format supported by the active harness. If no supported renderer is available, write the diagram into a Markdown file in the task temporary directory defined by the `temp` rule and ask the user to review it. The root architecture diagram links to module documentation folders; module entry and exit details remain inside those folders.
+Use Mermaid or another diagram format supported by the active harness. If no supported renderer is available, write the diagram into a Markdown file in the task temporary directory defined by the `temp` rule and ask the user to review it. The root architecture diagram links to module documentation folders; each module's responsibility and incoming and outgoing connections remain in its `README.md`.
 
 Whenever **Vague instructions** or **Proposed changes** is non-empty, ask the user for a decision before implementation. If you present choices, include every viable choice and explain each one clearly enough for the user to answer.
