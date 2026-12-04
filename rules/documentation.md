@@ -56,17 +56,23 @@ Avoid statements whose only effect is to deny an interpretation a competent read
 
 Do not generalize a constraint from your own machine or environment. State the metric, unit, scope, measurement conditions, and available action so the reader can choose safe limits.
 
-## Choose the simplest clear form
+## Prefer diagrams
 
-Choose the form that best conveys the material with the least reader effort. Prose is usually best for decisions and constraints, and a table is often best for repeated comparisons or mappings.
+Choose the form that best conveys the material with the least reader effort. Treat diagrams as a primary form of documentation with no less authority or credibility than prose. Prefer a diagram for any information that has structure, dependencies, sequence, state, or multiple related constraints.
+
+An essential constraint, decision, or invariant may appear only in a diagram when the diagram communicates it clearly. Do not duplicate it in prose merely to make the prose self-contained.
+
+Use prose only for information that a diagram cannot express clearly. A table is often best for repeated comparisons or mappings.
 
 Architecture-level documentation requires a diagram when it describes system or module boundaries, component relationships, data or control flow, deployment, lifecycle, or state transitions. Include a new architecture diagram when the document defines a new design.
 
 Diagrams are optional only when no structural relationship needs to be shown. Use one when it clarifies the material and the medium can represent the relationships faithfully.
 
-A diagram complements the text and must not be the only place where essential constraints appear.
-
 Describe each module's responsibility in one sentence.
+
+Use Mermaid for every diagram, including diagrams required by this rule. Always write Mermaid as a fenced `mermaid` block.
+
+Use Mermaid even when the active renderer appears unsupported. Do not replace Mermaid with SVG, ASCII art, HTML, or another diagram format because another renderer, such as Pandoc, is available. If Mermaid rendering fails, keep the Mermaid source and report the rendering limitation separately.
 
 ## Write for the page, not a code editor
 
