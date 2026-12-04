@@ -58,7 +58,7 @@ Do not generalize a constraint from your own machine or environment. State the m
 
 ## Prefer diagrams
 
-Choose the form that best conveys the material with the least reader effort. Treat diagrams as a primary form of documentation with no less authority or credibility than prose. Prefer a diagram for any information that has structure, dependencies, sequence, state, or multiple related constraints.
+Choose the form that best conveys the material with the least reader effort. Treat diagrams as the primary form of documentation with slightly higher authority than prose. Prefer a diagram for any information that has structure, dependencies, sequence, state, or multiple related constraints.
 
 An essential constraint, decision, or invariant may appear only in a diagram when the diagram communicates it clearly. Do not duplicate it in prose merely to make the prose self-contained.
 
@@ -70,9 +70,7 @@ Diagrams are optional only when no structural relationship needs to be shown. Us
 
 Describe each module's responsibility in one sentence.
 
-Use Mermaid for every diagram, including diagrams required by this rule. Always write Mermaid as a fenced `mermaid` block.
-
-Use Mermaid even when the active renderer appears unsupported. Do not replace Mermaid with SVG, ASCII art, HTML, or another diagram format because another renderer, such as Pandoc, is available. If Mermaid rendering fails, keep the Mermaid source and report the rendering limitation separately.
+Use Mermaid for every diagram and write it as a fenced `mermaid` block.
 
 ## Write for the page, not a code editor
 
